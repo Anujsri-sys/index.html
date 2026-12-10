@@ -22,24 +22,20 @@ color:#333;
 header{
 background:#123c69;
 color:white;
-padding:20px;
+padding:22px;
 text-align:center;
-}
-
-header h1{
-font-size:28px;
 }
 
 nav{
 background:#092947;
-padding:14px;
+padding:15px;
 text-align:center;
 }
 
 nav a{
 color:white;
 text-decoration:none;
-margin:10px;
+margin:9px;
 font-weight:bold;
 }
 
@@ -47,40 +43,34 @@ font-weight:bold;
 background:linear-gradient(120deg,#123c69,#2a9d8f);
 color:white;
 text-align:center;
-padding:75px 20px;
+padding:75px 15px;
 }
 
 .hero h2{
-font-size:35px;
+font-size:34px;
 margin-bottom:15px;
-}
-
-.hero p{
-font-size:18px;
 }
 
 .btn{
 display:inline-block;
 background:#f4a261;
 color:white;
-padding:12px 25px;
-border:none;
+padding:12px 22px;
+border:0;
 border-radius:5px;
 text-decoration:none;
-margin-top:20px;
+margin:10px;
 cursor:pointer;
-font-size:16px;
 }
 
 section{
-padding:45px 20px;
+padding:40px 20px;
 text-align:center;
 }
 
 section h2{
 color:#123c69;
-margin-bottom:25px;
-font-size:28px;
+margin-bottom:20px;
 }
 
 .cards{
@@ -93,7 +83,7 @@ gap:20px;
 .card{
 background:white;
 padding:25px;
-width:270px;
+width:250px;
 border-radius:10px;
 box-shadow:0 3px 12px #ccc;
 }
@@ -114,7 +104,7 @@ box-shadow:0 3px 12px #ccc;
 
 input,select,textarea{
 width:100%;
-padding:12px;
+padding:13px;
 margin:10px 0;
 border:1px solid #ccc;
 border-radius:5px;
@@ -123,8 +113,8 @@ border-radius:5px;
 button{
 background:#123c69;
 color:white;
-padding:12px 20px;
-border:none;
+padding:11px 17px;
+border:0;
 border-radius:5px;
 cursor:pointer;
 }
@@ -135,19 +125,12 @@ height:200px;
 object-fit:cover;
 border-radius:50%;
 border:5px solid #2a9d8f;
-margin-bottom:15px;
-}
-
-footer{
-background:#092947;
-color:white;
-text-align:center;
-padding:25px;
 }
 
 #adminPanel{
 display:none;
-padding:25px;
+padding:20px;
+background:#eef3f8;
 }
 
 table{
@@ -155,6 +138,7 @@ width:100%;
 border-collapse:collapse;
 background:white;
 margin-top:20px;
+min-width:650px;
 }
 
 th,td{
@@ -168,8 +152,19 @@ background:#123c69;
 color:white;
 }
 
+.table-wrap{
+overflow-x:auto;
+}
+
 .admin-actions button{
 margin:3px;
+}
+
+footer{
+background:#092947;
+color:white;
+padding:25px;
+text-align:center;
 }
 
 @media(max-width:600px){
@@ -178,10 +173,7 @@ display:inline-block;
 margin:7px;
 }
 .hero h2{
-font-size:27px;
-}
-table{
-font-size:12px;
+font-size:26px;
 }
 }
 </style>
@@ -199,6 +191,7 @@ font-size:12px;
 <a href="#about">About</a>
 <a href="#services">Services</a>
 <a href="#booking">Booking</a>
+<a href="#caretaker">Caretaker</a>
 <a href="#founder">Founder</a>
 <a href="#contact">Contact</a>
 </nav>
@@ -212,8 +205,8 @@ font-size:12px;
 <section id="about">
 <h2>About Us</h2>
 <p>
-Jai Sawariya Seth Elder Home Care is dedicated to providing
-quality care, love and support to elderly people.
+Jai Sawariya Seth Elder Home Care is dedicated to
+providing quality care, love and support to elderly people.
 Our mission is to make every senior citizen feel safe,
 comfortable and respected.
 </p>
@@ -226,12 +219,12 @@ comfortable and respected.
 
 <div class="card">
 <h3>Elder Care</h3>
-<p>Special care and support for senior citizens.</p>
+<p>Special care for senior citizens.</p>
 </div>
 
 <div class="card">
 <h3>Home Nursing</h3>
-<p>Professional home assistance and nursing support.</p>
+<p>Professional home nursing support.</p>
 </div>
 
 <div class="card">
@@ -241,7 +234,7 @@ comfortable and respected.
 
 <div class="card">
 <h3>Patient Care</h3>
-<p>Dedicated support for patients at home.</p>
+<p>Dedicated patient support at home.</p>
 </div>
 
 </div>
@@ -252,14 +245,12 @@ comfortable and respected.
 
 <form id="bookingForm">
 
-<input type="text" id="name"
-placeholder="Your Full Name" required>
+<input id="name" placeholder="Full Name" required>
 
-<input type="tel" id="phone"
+<input id="phone" type="tel"
 placeholder="Mobile Number" required>
 
-<input type="text" id="address"
-placeholder="Your Address" required>
+<input id="address" placeholder="Address" required>
 
 <select id="service" required>
 <option value="">Select Service</option>
@@ -269,7 +260,7 @@ placeholder="Your Address" required>
 <option>Patient Care</option>
 </select>
 
-<input type="date" id="date" required>
+<input id="date" type="date" required>
 
 <textarea id="message"
 placeholder="Additional Details"></textarea>
@@ -284,13 +275,12 @@ placeholder="Additional Details"></textarea>
 
 <form id="caretakerForm">
 
-<input type="text" id="cname"
-placeholder="Full Name" required>
+<input id="cname" placeholder="Full Name" required>
 
-<input type="tel" id="cphone"
+<input id="cphone" type="tel"
 placeholder="Mobile Number" required>
 
-<input type="number" id="age"
+<input id="age" type="number"
 placeholder="Age" required>
 
 <select id="experience" required>
@@ -302,7 +292,7 @@ placeholder="Age" required>
 </select>
 
 <textarea id="caddress"
-placeholder="Your Address" required></textarea>
+placeholder="Address" required></textarea>
 
 <button type="submit">Register Now</button>
 
@@ -310,45 +300,50 @@ placeholder="Your Address" required></textarea>
 </section>
 
 <section class="founder" id="founder">
+
 <h2>Meet Our Founder</h2>
 
-<img src="founder.jpg" alt="Anurag Srivastava">
+<img src="founder.jpg" alt="Founder Anurag Srivastava">
 
 <h3>Anurag Srivastava</h3>
 
 <p>Founder – Jai Sawariya Seth Elder Home Care</p>
 
-<p>
-Our vision is to provide love, care and respect
-to every elderly person.
-</p>
+<p>Our vision is to provide love, care and respect
+to every elderly person.</p>
 
 </section>
 
 <section id="contact">
 <h2>Contact Us</h2>
+
 <p>Jai Sawariya Seth Elder Home Care</p>
 <p>Mobile: 6389422975</p>
 
 <a href="tel:6389422975" class="btn">Call Now</a>
 
-<a href="https://wa.me/916389422975" class="btn">
-WhatsApp Us
-</a>
+<a href="https://wa.me/916389422975"
+class="btn">WhatsApp Us</a>
 </section>
 
-<section>
+<section id="adminLogin">
 <h2>Admin Login</h2>
 
 <form id="loginForm">
 
-<input type="text" id="adminUser"
-placeholder="Admin Username" required>
+<input id="adminEmail"
+type="email"
+placeholder="Admin Email"
+required>
 
-<input type="password" id="adminPass"
-placeholder="Admin Password" required>
+<input id="adminPassword"
+type="password"
+placeholder="Admin Password"
+required>
 
 <button type="submit">Login</button>
+
+<p id="loginMessage"></p>
 
 </form>
 </section>
@@ -357,9 +352,16 @@ placeholder="Admin Password" required>
 
 <h2>Admin Dashboard</h2>
 
+<p id="adminWelcome"></p>
+
+<br>
+
 <button onclick="showBookings()">Bookings</button>
+
 <button onclick="showCaretakers()">Caretaker Registrations</button>
+
 <button onclick="downloadCSV()">Download CSV</button>
+
 <button onclick="logout()">Logout</button>
 
 <div id="adminData"></div>
@@ -371,241 +373,58 @@ placeholder="Admin Password" required>
 <p>All Rights Reserved</p>
 </footer>
 
+<!-- Firebase -->
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
 <script>
 
-// Booking System
+// STEP 1: ENTER YOUR FIREBASE CONFIG
+
+const firebaseConfig = {
+apiKey: "YOUR_API_KEY",
+authDomain: "YOUR_PROJECT.firebaseapp.com",
+projectId: "YOUR_PROJECT_ID",
+storageBucket: "YOUR_PROJECT.appspot.com",
+messagingSenderId: "YOUR_SENDER_ID",
+appId: "YOUR_APP_ID"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+let allBookings = [];
+let allCaretakers = [];
+
+// BOOKING SYSTEM
 
 document.getElementById("bookingForm")
-.addEventListener("submit",function(e){
+.addEventListener("submit",async function(e){
 
 e.preventDefault();
 
-let bookings=JSON.parse(localStorage.getItem("bookings")||"[]");
+const btn=this.querySelector("button");
+btn.disabled=true;
 
-let booking={
-id:Date.now(),
+try{
+
+await db.collection("bookings").add({
+
 name:document.getElementById("name").value,
 phone:document.getElementById("phone").value,
 address:document.getElementById("address").value,
 service:document.getElementById("service").value,
 date:document.getElementById("date").value,
 message:document.getElementById("message").value,
-status:"Pending"
-};
+status:"Pending",
+createdAt:firebase.firestore.FieldValue.serverTimestamp()
 
-bookings.push(booking);
-
-localStorage.setItem("bookings",JSON.stringify(bookings));
+});
 
 alert("Booking Submitted Successfully!");
 
 this.reset();
-
-});
-
-// Caretaker Registration
-
-document.getElementById("caretakerForm")
-.addEventListener("submit",function(e){
-
-e.preventDefault();
-
-let caretakers=JSON.parse(localStorage.getItem("caretakers")||"[]");
-
-caretakers.push({
-name:document.getElementById("cname").value,
-phone:document.getElementById("cphone").value,
-age:document.getElementById("age").value,
-experience:document.getElementById("experience").value,
-address:document.getElementById("caddress").value
-});
-
-localStorage.setItem("caretakers",JSON.stringify(caretakers));
-
-alert("Registration Successful!");
-
-this.reset();
-
-});
-
-// Admin Login
-
-document.getElementById("loginForm")
-.addEventListener("submit",function(e){
-
-e.preventDefault();
-
-let user=document.getElementById("adminUser").value;
-let pass=document.getElementById("adminPass").value;
-
-// Demo login only
-if(user==="admin" && pass==="admin123"){
-
-document.getElementById("adminPanel").style.display="block";
-
-document.getElementById("loginForm").style.display="none";
-
-showBookings();
-
-alert("Admin Login Successful!");
-
-}else{
-
-alert("Wrong Username or Password!");
-
-}
-
-});
-
-// Show Bookings
-
-function showBookings(){
-
-let bookings=JSON.parse(localStorage.getItem("bookings")||"[]");
-
-let html="<h3>All Bookings</h3>";
-
-html+="<table><tr><th>Name</th><th>Phone</th><th>Service</th><th>Date</th><th>Status</th><th>Action</th></tr>";
-
-bookings.forEach((b,i)=>{
-
-html+=`
-<tr>
-<td>${safe(b.name)}</td>
-<td>${safe(b.phone)}</td>
-<td>${safe(b.service)}</td>
-<td>${safe(b.date)}</td>
-<td>${safe(b.status)}</td>
-<td class="admin-actions">
-<button onclick="changeStatus(${i},'Confirmed')">Confirm</button>
-<button onclick="changeStatus(${i},'Rejected')">Reject</button>
-<button onclick="deleteBooking(${i})">Delete</button>
-</td>
-</tr>`;
-
-});
-
-html+="</table>";
-
-document.getElementById("adminData").innerHTML=html;
-
-}
-
-// Show Caretakers
-
-function showCaretakers(){
-
-let data=JSON.parse(localStorage.getItem("caretakers")||"[]");
-
-let html="<h3>Caretaker Registrations</h3>";
-
-html+="<table><tr><th>Name</th><th>Phone</th><th>Age</th><th>Experience</th></tr>";
-
-data.forEach(c=>{
-
-html+=`
-<tr>
-<td>${safe(c.name)}</td>
-<td>${safe(c.phone)}</td>
-<td>${safe(c.age)}</td>
-<td>${safe(c.experience)}</td>
-</tr>`;
-
-});
-
-html+="</table>";
-
-document.getElementById("adminData").innerHTML=html;
-
-}
-
-// Change Booking Status
-
-function changeStatus(i,status){
-
-let bookings=JSON.parse(localStorage.getItem("bookings")||"[]");
-
-bookings[i].status=status;
-
-localStorage.setItem("bookings",JSON.stringify(bookings));
-
-showBookings();
-
-}
-
-// Delete Booking
-
-function deleteBooking(i){
-
-if(confirm("Delete this booking?")){
-
-let bookings=JSON.parse(localStorage.getItem("bookings")||"[]");
-
-bookings.splice(i,1);
-
-localStorage.setItem("bookings",JSON.stringify(bookings));
-
-showBookings();
-
-}
-
-}
-
-// Download CSV
-
-function downloadCSV(){
-
-let bookings=JSON.parse(localStorage.getItem("bookings")||"[]");
-
-let csv="Name,Phone,Address,Service,Date,Status\n";
-
-bookings.forEach(b=>{
-
-csv+=`"${b.name}","${b.phone}","${b.address}","${b.service}","${b.date}","${b.status}"\n`;
-
-});
-
-let blob=new Blob([csv],{type:"text/csv"});
-
-let a=document.createElement("a");
-
-a.href=URL.createObjectURL(blob);
-
-a.download="bookings.csv";
-
-a.click();
-
-}
-
-// Logout
-
-function logout(){
-
-document.getElementById("adminPanel").style.display="none";
-
-document.getElementById("loginForm").style.display="block";
-
-}
-
-// Basic HTML escaping
-
-function safe(value){
-
-return String(value??"").replace(/[&<>"']/g,function(c){
-
-return {
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#39;"
-}[c];
-
-});
-
-}
-
-</script>
-
-</body>
-  </html>
