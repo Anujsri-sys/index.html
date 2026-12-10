@@ -1,206 +1,611 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Jai Sawariya Seth | Elder Home Care</title>
-<section class="founder" id="founder">
-  <h2>Meet Our Founder</h2>
 
-  <img src="founder.jpg" alt="Founder">
-
-  <h3>Founder</h3>
-
-  <p>Welcome to Jai Sawariya Seth Elder Home Care.</p>
-</section>
-
-  <p>Welcome to Jai Sawariya Seth Elder Home Care.</p>
-</section>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f8fa;color:#243044}
-header{background:#17324d;color:white;padding:22px 6%}
-header h2{margin:0}
-nav{margin-top:18px}
-nav a{color:white;text-decoration:none;margin-right:18px;font-weight:bold}
-.hero{padding:65px 7%;background:linear-gradient(120deg,#17324d,#168b83);color:white}
-.hero h1{font-size:38px}
-.hero p{font-size:18px;line-height:1.7}
-button,.btn{border:0;padding:13px 20px;border-radius:7px;background:#eabf62;color:#17324d;font-weight:bold;cursor:pointer}
-section{padding:35px 7%}
-.card{background:white;padding:22px;border-radius:12px;margin:18px 0;box-shadow:0 2px 12px #0001}
-input,select,textarea{width:100%;padding:13px;margin:8px 0 16px;border:1px solid #ccc;border-radius:7px;font-size:16px}
-label{font-weight:bold}
-h2{color:#17324d}
-footer{background:#17324d;color:white;text-align:center;padding:25px}
-.hidden{display:none}
-.admin-btn{background:#17324d;color:white}
-table{width:100%;border-collapse:collapse}
-td,th{padding:10px;border:1px solid #ddd;text-align:left}
-.table-wrap{overflow-x:auto}
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f5f7fa;
+color:#333;
+}
+
+header{
+background:#123c69;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+header h1{
+font-size:28px;
+}
+
+nav{
+background:#092947;
+padding:14px;
+text-align:center;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:10px;
+font-weight:bold;
+}
+
+.hero{
+background:linear-gradient(120deg,#123c69,#2a9d8f);
+color:white;
+text-align:center;
+padding:75px 20px;
+}
+
+.hero h2{
+font-size:35px;
+margin-bottom:15px;
+}
+
+.hero p{
+font-size:18px;
+}
+
+.btn{
+display:inline-block;
+background:#f4a261;
+color:white;
+padding:12px 25px;
+border:none;
+border-radius:5px;
+text-decoration:none;
+margin-top:20px;
+cursor:pointer;
+font-size:16px;
+}
+
+section{
+padding:45px 20px;
+text-align:center;
+}
+
+section h2{
+color:#123c69;
+margin-bottom:25px;
+font-size:28px;
+}
+
+.cards{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+}
+
+.card{
+background:white;
+padding:25px;
+width:270px;
+border-radius:10px;
+box-shadow:0 3px 12px #ccc;
+}
+
+.card h3{
+color:#2a9d8f;
+margin-bottom:12px;
+}
+
+form{
+background:white;
+max-width:500px;
+margin:auto;
+padding:25px;
+border-radius:10px;
+box-shadow:0 3px 12px #ccc;
+}
+
+input,select,textarea{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+background:#123c69;
+color:white;
+padding:12px 20px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+.founder img{
+width:200px;
+height:200px;
+object-fit:cover;
+border-radius:50%;
+border:5px solid #2a9d8f;
+margin-bottom:15px;
+}
+
+footer{
+background:#092947;
+color:white;
+text-align:center;
+padding:25px;
+}
+
+#adminPanel{
+display:none;
+padding:25px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+margin-top:20px;
+}
+
+th,td{
+border:1px solid #ddd;
+padding:10px;
+text-align:center;
+}
+
+th{
+background:#123c69;
+color:white;
+}
+
+.admin-actions button{
+margin:3px;
+}
+
+@media(max-width:600px){
+nav a{
+display:inline-block;
+margin:7px;
+}
+.hero h2{
+font-size:27px;
+}
+table{
+font-size:12px;
+}
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<h2>JAI SAWARIYA SETH</h2>
-<p>ELDER HOME CARE</p>
-<nav>
-<a href="#about">About</a>
-<a href="#care">Care</a>
-<a href="#booking">Booking</a>
-<a href="#register">Join Us</a>
-<a href="#contact">Contact</a>
-</nav>
+<h1>Jai Sawariya Seth</h1>
+<p>Elder Home Care Services</p>
 </header>
 
-<div class="hero">
-<h3>RESPECT • CARE • COMPASSION</h3>
-<h1>Care and comfort for the people who matter most.</h1>
-<p>हम बुजुर्गों को सम्मान, प्यार और अच्छी देखभाल देने के लिए प्रतिबद्ध हैं।</p>
-<a href="#booking"><button>Book Caretaker</button></a>
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#booking">Booking</a>
+<a href="#founder">Founder</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<div class="hero" id="home">
+<h2>Care With Love & Respect</h2>
+<p>Professional Home Care Services For Your Loved Ones</p>
+<a href="#booking" class="btn">Book Our Service</a>
 </div>
 
 <section id="about">
 <h2>About Us</h2>
-<div class="card">
-<p>Jai Sawariya Seth Elder Home Care में आपका स्वागत है। हमारा उद्देश्य बुजुर्गों को सुरक्षित, सम्मानजनक और बेहतर देखभाल उपलब्ध कराना है।</p>
-</div>
+<p>
+Jai Sawariya Seth Elder Home Care is dedicated to providing
+quality care, love and support to elderly people.
+Our mission is to make every senior citizen feel safe,
+comfortable and respected.
+</p>
 </section>
 
-<section id="care">
-<h2>Our Care Services</h2>
+<section id="services">
+<h2>Our Services</h2>
+
+<div class="cards">
+
 <div class="card">
-<h3>👴 Elder Care</h3>
-<p>बुजुर्गों की दैनिक देखभाल और सहायता।</p>
+<h3>Elder Care</h3>
+<p>Special care and support for senior citizens.</p>
 </div>
+
 <div class="card">
-<h3>🏠 Home Care</h3>
-<p>घर पर देखभाल की सुविधा।</p>
+<h3>Home Nursing</h3>
+<p>Professional home assistance and nursing support.</p>
 </div>
+
 <div class="card">
-<h3>❤️ Personal Care</h3>
-<p>व्यक्तिगत देखभाल और सहयोग।</p>
+<h3>Personal Care</h3>
+<p>Daily activities and personal assistance.</p>
+</div>
+
+<div class="card">
+<h3>Patient Care</h3>
+<p>Dedicated support for patients at home.</p>
+</div>
+
 </div>
 </section>
 
 <section id="booking">
-<h2>Customer Booking Form</h2>
-<div class="card">
+<h2>Online Booking</h2>
+
 <form id="bookingForm">
 
-<label>Customer Name</label>
-<input name="name" required placeholder="अपना नाम लिखें">
+<input type="text" id="name"
+placeholder="Your Full Name" required>
 
-<label>Mobile Number</label>
-<input name="mobile" type="tel" pattern="[0-9]{10}" required placeholder="10 अंकों का नंबर">
+<input type="tel" id="phone"
+placeholder="Mobile Number" required>
 
-<label>Patient Age</label>
-<input name="age" type="number" min="1" required>
+<input type="text" id="address"
+placeholder="Your Address" required>
 
-<label>Care Service</label>
-<select name="service" required>
-<option value="">Service चुनें</option>
+<select id="service" required>
+<option value="">Select Service</option>
 <option>Elder Care</option>
-<option>Home Care</option>
-<option>Full Time Caretaker</option>
-<option>Part Time Caretaker</option>
+<option>Home Nursing</option>
+<option>Personal Care</option>
+<option>Patient Care</option>
 </select>
 
-<label>Address</label>
-<textarea name="address" required placeholder="पूरा पता"></textarea>
+<input type="date" id="date" required>
 
-<label>Additional Details</label>
-<textarea name="details" placeholder="अन्य जानकारी"></textarea>
+<textarea id="message"
+placeholder="Additional Details"></textarea>
 
 <button type="submit">Submit Booking</button>
+
 </form>
-</div>
 </section>
 
-<section id="register">
-<h2>Caretaker Job Registration</h2>
-<div class="card">
-<form id="jobForm">
+<section id="caretaker">
+<h2>Caretaker Registration</h2>
 
-<label>Full Name</label>
-<input name="name" required>
+<form id="caretakerForm">
 
-<label>Mobile Number</label>
-<input name="mobile" type="tel" pattern="[0-9]{10}" required>
+<input type="text" id="cname"
+placeholder="Full Name" required>
 
-<label>Age</label>
-<input name="age" type="number" min="18" required>
+<input type="tel" id="cphone"
+placeholder="Mobile Number" required>
 
-<label>Gender</label>
-<select name="gender" required>
-<option value="">Select</option>
-<option>Male</option>
-<option>Female</option>
-<option>Other</option>
-</select>
+<input type="number" id="age"
+placeholder="Age" required>
 
-<label>Experience</label>
-<select name="experience" required>
-<option value="">Select Experience</option>
+<select id="experience" required>
+<option value="">Experience</option>
 <option>Fresher</option>
-<option>1 Year</option>
-<option>2 Years</option>
-<option>3+ Years</option>
+<option>1-2 Years</option>
+<option>3-5 Years</option>
+<option>5+ Years</option>
 </select>
 
-<label>Address</label>
-<textarea name="address" required></textarea>
+<textarea id="caddress"
+placeholder="Your Address" required></textarea>
 
-<button type="submit">Apply For Job</button>
+<button type="submit">Register Now</button>
+
 </form>
-</div>
+</section>
+
+<section class="founder" id="founder">
+<h2>Meet Our Founder</h2>
+
+<img src="founder.jpg" alt="Anurag Srivastava">
+
+<h3>Anurag Srivastava</h3>
+
+<p>Founder – Jai Sawariya Seth Elder Home Care</p>
+
+<p>
+Our vision is to provide love, care and respect
+to every elderly person.
+</p>
+
 </section>
 
 <section id="contact">
 <h2>Contact Us</h2>
-<div class="card">
 <p>Jai Sawariya Seth Elder Home Care</p>
-<p>Phone: 6389422975</p>
-<p>Booking और आवेदन के लिए ऊपर दिए गए फॉर्म भरें।</p>
-</div>
+<p>Mobile: 6389422975</p>
+
+<a href="tel:6389422975" class="btn">Call Now</a>
+
+<a href="https://wa.me/916389422975" class="btn">
+WhatsApp Us
+</a>
 </section>
 
-<section id="admin">
-<h2>Admin Panel</h2>
-<div class="card">
-<div id="loginBox">
-<p>केवल Admin के लिए</p>
-<input type="password" id="pin" placeholder="Admin PIN">
-<button class="admin-btn" onclick="login()">Login</button>
-</div>
+<section>
+<h2>Admin Login</h2>
 
-<div id="dashboard" class="hidden">
-<h3>Admin Dashboard</h3>
-<p id="counts"></p>
+<form id="loginForm">
 
-<h3>Customer Bookings</h3>
-<div class="table-wrap">
-<table>
-<thead><tr><th>Name</th><th>Mobile</th><th>Service</th><th>Action</th></tr></thead>
-<tbody id="bookings"></tbody>
-</table>
-</div>
+<input type="text" id="adminUser"
+placeholder="Admin Username" required>
 
-<h3>Job Applications</h3>
-<div class="table-wrap">
-<table>
-<thead><tr><th>Name</th><th>Mobile</th><th>Experience</th><th>Action</th></tr></thead>
-<tbody id="jobs"></tbody>
-</table>
-</div>
+<input type="password" id="adminPass"
+placeholder="Admin Password" required>
 
-<button onclick="downloadData()">Download CSV</button>
-<button class="admin-btn" onclick="logout()">Logout</button>
-</div>
-</div>
+<button type="submit">Login</button>
+
+</form>
 </section>
+
+<div id="adminPanel">
+
+<h2>Admin Dashboard</h2>
+
+<button onclick="showBookings()">Bookings</button>
+<button onclick="showCaretakers()">Caretaker Registrations</button>
+<button onclick="downloadCSV()">Download CSV</button>
+<button onclick="logout()">Logout</button>
+
+<div id="adminData"></div>
+
+</div>
 
 <footer>
-<p>© 2026 Jai Sawariya Seth Elder Home
+<p>© 2026 Jai Sawariya Seth Elder Home Care</p>
+<p>All Rights Reserved</p>
+</footer>
+
+<script>
+
+// Booking System
+
+document.getElementById("bookingForm")
+.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let bookings=JSON.parse(localStorage.getItem("bookings")||"[]");
+
+let booking={
+id:Date.now(),
+name:document.getElementById("name").value,
+phone:document.getElementById("phone").value,
+address:document.getElementById("address").value,
+service:document.getElementById("service").value,
+date:document.getElementById("date").value,
+message:document.getElementById("message").value,
+status:"Pending"
+};
+
+bookings.push(booking);
+
+localStorage.setItem("bookings",JSON.stringify(bookings));
+
+alert("Booking Submitted Successfully!");
+
+this.reset();
+
+});
+
+// Caretaker Registration
+
+document.getElementById("caretakerForm")
+.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let caretakers=JSON.parse(localStorage.getItem("caretakers")||"[]");
+
+caretakers.push({
+name:document.getElementById("cname").value,
+phone:document.getElementById("cphone").value,
+age:document.getElementById("age").value,
+experience:document.getElementById("experience").value,
+address:document.getElementById("caddress").value
+});
+
+localStorage.setItem("caretakers",JSON.stringify(caretakers));
+
+alert("Registration Successful!");
+
+this.reset();
+
+});
+
+// Admin Login
+
+document.getElementById("loginForm")
+.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let user=document.getElementById("adminUser").value;
+let pass=document.getElementById("adminPass").value;
+
+// Demo login only
+if(user==="admin" && pass==="admin123"){
+
+document.getElementById("adminPanel").style.display="block";
+
+document.getElementById("loginForm").style.display="none";
+
+showBookings();
+
+alert("Admin Login Successful!");
+
+}else{
+
+alert("Wrong Username or Password!");
+
+}
+
+});
+
+// Show Bookings
+
+function showBookings(){
+
+let bookings=JSON.parse(localStorage.getItem("bookings")||"[]");
+
+let html="<h3>All Bookings</h3>";
+
+html+="<table><tr><th>Name</th><th>Phone</th><th>Service</th><th>Date</th><th>Status</th><th>Action</th></tr>";
+
+bookings.forEach((b,i)=>{
+
+html+=`
+<tr>
+<td>${safe(b.name)}</td>
+<td>${safe(b.phone)}</td>
+<td>${safe(b.service)}</td>
+<td>${safe(b.date)}</td>
+<td>${safe(b.status)}</td>
+<td class="admin-actions">
+<button onclick="changeStatus(${i},'Confirmed')">Confirm</button>
+<button onclick="changeStatus(${i},'Rejected')">Reject</button>
+<button onclick="deleteBooking(${i})">Delete</button>
+</td>
+</tr>`;
+
+});
+
+html+="</table>";
+
+document.getElementById("adminData").innerHTML=html;
+
+}
+
+// Show Caretakers
+
+function showCaretakers(){
+
+let data=JSON.parse(localStorage.getItem("caretakers")||"[]");
+
+let html="<h3>Caretaker Registrations</h3>";
+
+html+="<table><tr><th>Name</th><th>Phone</th><th>Age</th><th>Experience</th></tr>";
+
+data.forEach(c=>{
+
+html+=`
+<tr>
+<td>${safe(c.name)}</td>
+<td>${safe(c.phone)}</td>
+<td>${safe(c.age)}</td>
+<td>${safe(c.experience)}</td>
+</tr>`;
+
+});
+
+html+="</table>";
+
+document.getElementById("adminData").innerHTML=html;
+
+}
+
+// Change Booking Status
+
+function changeStatus(i,status){
+
+let bookings=JSON.parse(localStorage.getItem("bookings")||"[]");
+
+bookings[i].status=status;
+
+localStorage.setItem("bookings",JSON.stringify(bookings));
+
+showBookings();
+
+}
+
+// Delete Booking
+
+function deleteBooking(i){
+
+if(confirm("Delete this booking?")){
+
+let bookings=JSON.parse(localStorage.getItem("bookings")||"[]");
+
+bookings.splice(i,1);
+
+localStorage.setItem("bookings",JSON.stringify(bookings));
+
+showBookings();
+
+}
+
+}
+
+// Download CSV
+
+function downloadCSV(){
+
+let bookings=JSON.parse(localStorage.getItem("bookings")||"[]");
+
+let csv="Name,Phone,Address,Service,Date,Status\n";
+
+bookings.forEach(b=>{
+
+csv+=`"${b.name}","${b.phone}","${b.address}","${b.service}","${b.date}","${b.status}"\n`;
+
+});
+
+let blob=new Blob([csv],{type:"text/csv"});
+
+let a=document.createElement("a");
+
+a.href=URL.createObjectURL(blob);
+
+a.download="bookings.csv";
+
+a.click();
+
+}
+
+// Logout
+
+function logout(){
+
+document.getElementById("adminPanel").style.display="none";
+
+document.getElementById("loginForm").style.display="block";
+
+}
+
+// Basic HTML escaping
+
+function safe(value){
+
+return String(value??"").replace(/[&<>"']/g,function(c){
+
+return {
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c];
+
+});
+
+}
+
+</script>
+
+</body>
+  </html>
