@@ -1,42 +1,344 @@
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Jai Sawariya Seth Elder Home Care Services">
+<title>Jai Sawariya Seth | Elder Home Care</title>
+<style>
+:root{--blue:#123c69;--dark:#092947;--green:#2a9d8f;--orange:#f4a261}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+html{scroll-behavior:smooth}
+body{background:#f5f7fa;color:#333;line-height:1.55}
+header{background:var(--blue);color:#fff;padding:22px;text-align:center}
+nav{background:var(--dark);padding:13px;text-align:center;position:sticky;top:0;z-index:10}
+nav a{display:inline-block;color:#fff;text-decoration:none;margin:6px 9px;font-weight:bold}
+nav a:hover{color:#ffd19b}
+.hero{background:linear-gradient(120deg,var(--blue),var(--green));color:#fff;text-align:center;padding:76px 15px}
+.hero h2{font-size:clamp(26px,5vw,38px);margin-bottom:12px}
+.btn{display:inline-block;background:var(--orange);color:#fff;padding:12px 22px;border:0;border-radius:6px;text-decoration:none;margin:10px 5px;cursor:pointer;font-weight:bold}
+.btn:hover{filter:brightness(.95)}
+section{padding:44px 18px;text-align:center;scroll-margin-top:75px}
+section h2{color:var(--blue);margin-bottom:20px}
+.content{max-width:1050px;margin:auto}
+.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
+.card{background:#fff;padding:25px;width:250px;border-radius:10px;box-shadow:0 3px 12px #00000016}
+.card h3{color:var(--green);margin-bottom:10px}
+form{background:#fff;max-width:520px;margin:auto;padding:25px;border-radius:10px;box-shadow:0 3px 12px #00000018;text-align:left}
+input,select,textarea{width:100%;padding:13px;margin:9px 0 14px;border:1px solid #ccc;border-radius:5px;font-size:16px}
+textarea{min-height:90px;resize:vertical}
+label{font-weight:bold;font-size:14px}
+form button{background:var(--blue);color:#fff;padding:12px 18px;border:0;border-radius:5px;cursor:pointer;font-size:16px}
+form button:disabled{opacity:.6;cursor:wait}
+.notice{max-width:520px;margin:12px auto 0;font-weight:bold}
+.success{color:#16803c}.error{color:#b42318}
+.founder img{width:200px;height:200px;object-fit:cover;border-radius:50%;border:5px solid var(--green);background:#e8eef4}
+#adminPanel{display:none;padding:25px 15px;background:#eef3f8;text-align:center}
+.admin-toolbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:15px}
+.admin-toolbar button,.admin-actions button{background:var(--blue);color:#fff;border:0;padding:9px 12px;border-radius:5px;cursor:pointer}
+table{width:100%;border-collapse:collapse;background:#fff;margin-top:18px;min-width:700px}
+th,td{border:1px solid #ddd;padding:10px;text-align:left;vertical-align:top}
+th{background:var(--blue);color:#fff}
+.table-wrap{overflow-x:auto;max-width:1200px;margin:auto}
+footer{background:var(--dark);color:#fff;padding:25px;text-align:center}
+.small{font-size:13px;color:#666}
+@media(max-width:600px){nav a{margin:5px;font-size:14px}.hero{padding:58px 14px}form{padding:19px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Jai Sawariya Seth</h1>
+  <p>Elder Home Care Services</p>
+</header>
 
-    function isAdmin() {
-      return request.auth != null
-        && request.auth.token.email == "ADMIN_EMAIL_HERE";
+<nav>
+  <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a>
+  <a href="#booking">Booking</a><a href="#caretaker">Caretaker</a><a href="#founder">Founder</a><a href="#contact">Contact</a>
+</nav>
+
+<main>
+<div class="hero" id="home">
+  <h2>Care With Love &amp; Respect</h2>
+  <p>Professional Home Care Services For Your Loved Ones</p>
+  <a href="#booking" class="btn">Book Our Service</a>
+</div>
+
+<section id="about"><div class="content">
+  <h2>About Us</h2>
+  <p>Jai Sawariya Seth Elder Home Care is dedicated to providing quality care, love and support to elderly people. Our mission is to make every senior citizen feel safe, comfortable and respected.</p>
+</div></section>
+
+<section id="services"><div class="content">
+  <h2>Our Services</h2>
+  <div class="cards">
+    <div class="card"><h3>Elder Care</h3><p>Special care for senior citizens.</p></div>
+    <div class="card"><h3>Home Nursing</h3><p>Professional home nursing support.</p></div>
+    <div class="card"><h3>Personal Care</h3><p>Daily activities and personal assistance.</p></div>
+    <div class="card"><h3>Patient Care</h3><p>Dedicated patient support at home.</p></div>
+  </div>
+</div></section>
+
+<section id="booking"><div class="content">
+  <h2>Online Booking</h2>
+  <form id="bookingForm">
+    <label for="name">Full Name</label><input id="name" maxlength="100" autocomplete="name" placeholder="Full Name" required>
+    <label for="phone">Mobile Number</label><input id="phone" type="tel" inputmode="numeric" maxlength="15" autocomplete="tel" placeholder="Mobile Number" required>
+    <label for="address">Address</label><input id="address" maxlength="300" autocomplete="street-address" placeholder="Address" required>
+    <label for="service">Select Service</label>
+    <select id="service" required><option value="">Select Service</option><option>Elder Care</option><option>Home Nursing</option><option>Personal Care</option><option>Patient Care</option></select>
+    <label for="date">Required Date</label><input id="date" type="date" required>
+    <label for="message">Additional Details (optional)</label><textarea id="message" maxlength="1000" placeholder="Additional Details"></textarea>
+    <button type="submit">Submit Booking</button>
+  </form>
+  <p id="bookingMessage" class="notice" aria-live="polite"></p>
+</div></section>
+
+<section id="caretaker"><div class="content">
+  <h2>Caretaker Registration</h2>
+  <form id="caretakerForm">
+    <label for="cname">Full Name</label><input id="cname" maxlength="100" autocomplete="name" placeholder="Full Name" required>
+    <label for="cphone">Mobile Number</label><input id="cphone" type="tel" inputmode="numeric" maxlength="15" autocomplete="tel" placeholder="Mobile Number" required>
+    <label for="age">Age</label><input id="age" type="number" min="18" max="70" placeholder="Age" required>
+    <label for="experience">Experience</label>
+    <select id="experience" required><option value="">Experience</option><option>Fresher</option><option>1-2 Years</option><option>3-5 Years</option><option>5+ Years</option></select>
+    <label for="caddress">Address</label><textarea id="caddress" maxlength="300" placeholder="Address" required></textarea>
+    <button type="submit">Register Now</button>
+  </form>
+  <p id="caretakerMessage" class="notice" aria-live="polite"></p>
+</div></section>
+
+<section class="founder" id="founder"><div class="content">
+  <h2>Meet Our Founder</h2>
+  <img src="founder.jpg" alt="Founder Anurag Srivastava" onerror="this.style.display='none'">
+  <h3>Anurag Srivastava</h3>
+  <p>Founder – Jai Sawariya Seth Elder Home Care</p>
+  <p>Our vision is to provide love, care and respect to every elderly person.</p>
+  <p class="small">Upload your founder photo to the same GitHub folder and name it <b>founder.jpg</b>.</p>
+</div></section>
+
+<section id="contact"><div class="content">
+  <h2>Contact Us</h2>
+  <p>Jai Sawariya Seth Elder Home Care</p>
+  <p>Mobile: 6389429775</p>
+  <a href="tel:6389429775" class="btn">Call Now</a>
+  <a href="https://wa.me/916389429775" class="btn" target="_blank" rel="noopener">WhatsApp Us</a>
+</div></section>
+
+<section id="adminLogin"><div class="content">
+  <h2>Admin Login</h2>
+  <form id="loginForm">
+    <label for="adminEmail">Admin Email</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Admin Email" required>
+    <label for="adminPassword">Admin Password</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Admin Password" required>
+    <button type="submit">Login</button>
+    <p id="loginMessage" class="notice" aria-live="polite"></p>
+  </form>
+</div></section>
+
+<div id="adminPanel">
+  <h2>Admin Dashboard</h2><p id="adminWelcome"></p>
+  <div class="admin-toolbar">
+    <button type="button" id="bookingsButton">Bookings</button>
+    <button type="button" id="caretakersButton">Caretaker Registrations</button>
+    <button type="button" id="downloadButton">Download Current List CSV</button>
+    <button type="button" id="logoutButton">Logout</button>
+  </div>
+  <p id="adminMessage" class="notice" aria-live="polite"></p>
+  <div id="adminData"></div>
+</div>
+</main>
+
+<footer><p>© 2026 Jai Sawariya Seth Elder Home Care</p><p>All Rights Reserved</p></footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+/* Firebase web configuration from your Firebase project. */
+const firebaseConfig = {
+  apiKey: "AIzaSyCjJI7-uLOZGlN9xK6jUSK8iN4TlCpo2Vc",
+  authDomain: "jaisawariyasethelderhomecare.firebaseapp.com",
+  projectId: "jaisawariyasethelderhomecare",
+  storageBucket: "jaisawariyasethelderhomecare.firebasestorage.app",
+  messagingSenderId: "371694888222",
+  appId: "1:371694888222:web:c4b8d44691b28c6d69150f",
+  measurementId: "G-N7NQZN4Y6H"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+let currentRows = [];
+let currentCollection = "bookings";
+
+function showMessage(id, text, type) {
+  const el = document.getElementById(id);
+  el.textContent = text;
+  el.className = "notice " + (type || "");
+}
+function cleanValue(id) {
+  return document.getElementById(id).value.trim();
+}
+function validPhone(value) {
+  return /^[0-9+\-\s()]{8,15}$/.test(value);
+}
+function setFormBusy(form, busy) {
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = busy;
+  button.textContent = busy ? "Please wait..." : (form.id === "bookingForm" ? "Submit Booking" : "Register Now");
+}
+
+/* Public visitors can submit new bookings. Firestore rules must allow create only. */
+document.getElementById("bookingForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+  const form = this;
+  const phone = cleanValue("phone");
+  if (!validPhone(phone)) return showMessage("bookingMessage", "Please enter a valid mobile number.", "error");
+  setFormBusy(form, true);
+  showMessage("bookingMessage", "Submitting your booking...", "");
+  try {
+    await db.collection("bookings").add({
+      name: cleanValue("name"),
+      phone,
+      address: cleanValue("address"),
+      service: cleanValue("service"),
+      date: cleanValue("date"),
+      message: cleanValue("message"),
+      status: "Pending",
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    form.reset();
+    showMessage("bookingMessage", "Booking submitted successfully. We will contact you soon.", "success");
+  } catch (err) {
+    console.error(err);
+    showMessage("bookingMessage", "Booking could not be submitted. Please try again later or contact us by phone.", "error");
+  } finally {
+    setFormBusy(form, false);
+  }
+});
+
+/* Public visitors can submit caretaker applications. */
+document.getElementById("caretakerForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+  const form = this;
+  const phone = cleanValue("cphone");
+  const age = Number(cleanValue("age"));
+  if (!validPhone(phone)) return showMessage("caretakerMessage", "Please enter a valid mobile number.", "error");
+  if (!Number.isInteger(age) || age < 18 || age > 70) return showMessage("caretakerMessage", "Age must be between 18 and 70.", "error");
+  setFormBusy(form, true);
+  showMessage("caretakerMessage", "Submitting your registration...", "");
+  try {
+    await db.collection("caretakers").add({
+      name: cleanValue("cname"),
+      phone,
+      age,
+      experience: cleanValue("experience"),
+      address: cleanValue("caddress"),
+      status: "New",
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    form.reset();
+    showMessage("caretakerMessage", "Registration submitted successfully. Thank you.", "success");
+  } catch (err) {
+    console.error(err);
+    showMessage("caretakerMessage", "Registration could not be submitted. Please try again later.", "error");
+  } finally {
+    setFormBusy(form, false);
+  }
+});
+
+/* Admin sign-in. Create this account in Firebase Authentication first. */
+document.getElementById("loginForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+  showMessage("loginMessage", "Signing in...", "");
+  try {
+    await auth.signInWithEmailAndPassword(cleanValue("adminEmail"), cleanValue("adminPassword"));
+  } catch (err) {
+    console.error(err);
+    showMessage("loginMessage", "Login failed. Check your email/password and make sure Email/Password sign-in is enabled.", "error");
+  }
+});
+
+auth.onAuthStateChanged(user => {
+  const panel = document.getElementById("adminPanel");
+  if (user) {
+    panel.style.display = "block";
+    document.getElementById("adminWelcome").textContent = "Signed in as " + (user.email || "admin");
+    document.getElementById("adminLogin").style.display = "none";
+    showBookings();
+  } else {
+    panel.style.display = "none";
+    document.getElementById("adminLogin").style.display = "block";
+  }
+});
+
+document.getElementById("bookingsButton").addEventListener("click", showBookings);
+document.getElementById("caretakersButton").addEventListener("click", showCaretakers);
+document.getElementById("downloadButton").addEventListener("click", downloadCSV);
+document.getElementById("logoutButton").addEventListener("click", () => auth.signOut());
+
+async function loadCollection(collectionName, title, fields) {
+  currentCollection = collectionName;
+  const container = document.getElementById("adminData");
+  container.innerHTML = "";
+  showMessage("adminMessage", "Loading " + title.toLowerCase() + "...", "");
+  try {
+    const snap = await db.collection(collectionName).orderBy("createdAt", "desc").get();
+    currentRows = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    if (!currentRows.length) {
+      container.textContent = "No " + title.toLowerCase() + " found yet.";
+      showMessage("adminMessage", "", "");
+      return;
     }
-
-    match /bookings/{id} {
-      allow create: if
-        request.resource.data.keys().hasAll([
-          'name', 'phone', 'address',
-          'service', 'date', 'message',
-          'status', 'createdAt'
-        ])
-        && request.resource.data.name is string
-        && request.resource.data.phone is string
-        && request.resource.data.address is string
-        && request.resource.data.service is string
-        && request.resource.data.date is string
-        && request.resource.data.status == 'Pending';
-
-      allow read, update, delete: if isAdmin();
-    }
-
-    match /caretakers/{id} {
-      allow create: if
-        request.resource.data.keys().hasAll([
-          'name', 'phone', 'age',
-          'experience', 'address',
-          'status', 'createdAt'
-        ])
-        && request.resource.data.name is string
-        && request.resource.data.phone is string
-        && request.resource.data.age is int
-        && request.resource.data.status == 'New';
-
-      allow read, update, delete: if isAdmin();
-    }
+    const wrap = document.createElement("div");
+    wrap.className = "table-wrap";
+    const table = document.createElement("table");
+    const thead = document.createElement("thead");
+    const headRow = document.createElement("tr");
+    [...fields, "Status", "Document ID"].forEach(label => {
+      const th = document.createElement("th"); th.textContent = label; headRow.appendChild(th);
+    });
+    thead.appendChild(headRow); table.appendChild(thead);
+    const tbody = document.createElement("tbody");
+    currentRows.forEach(row => {
+      const tr = document.createElement("tr");
+      fields.forEach(field => {
+        const td = document.createElement("td");
+        const value = row[field] == null ? "" : row[field];
+        td.textContent = value instanceof Date ? value.toLocaleString() : String(value);
+        tr.appendChild(td);
+      });
+      const status = document.createElement("td"); status.textContent = row.status || ""; tr.appendChild(status);
+      const id = document.createElement("td"); id.textContent = row.id; tr.appendChild(id);
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody); wrap.appendChild(table); container.appendChild(wrap);
+    showMessage("adminMessage", currentRows.length + " record(s) loaded.", "success");
+  } catch (err) {
+    console.error(err);
+    showMessage("adminMessage", "Could not load data. Check Firestore Security Rules and admin sign-in.", "error");
   }
 }
+function showBookings() {
+  return loadCollection("bookings", "Bookings", ["name","phone","address","service","date","message"]);
+}
+function showCaretakers() {
+  return loadCollection("caretakers", "Caretaker registrations", ["name","phone","age","experience","address"]);
+}
+function downloadCSV() {
+  if (!currentRows.length) {
+    showMessage("adminMessage", "There are no records to download. Open Bookings or Caretaker Registrations first.", "error");
+    return;
+  }
+  const keys = Object.keys(currentRows[0]).filter(k => k !== "createdAt");
+  const quote = value => '"' + String(value == null ? "" : value).replace(/"/g, '""') + '"';
+  const csv = [keys.map(quote).join(","), ...currentRows.map(row => keys.map(key => quote(row[key])).join(","))].join("\r\n");
+  const blob = new Blob(["\uFEFF" + csv], {type:"text/csv;charset=utf-8;"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = currentCollection + ".csv"; a.click();
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
